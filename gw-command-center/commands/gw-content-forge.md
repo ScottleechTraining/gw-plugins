@@ -136,7 +136,7 @@ Read voice rules from `C:/Claude Projects/CLAUDE.md` before writing.
 
 - Short sentences. Active verbs. Plain language.
 - **No em-dashes. Not one.**
-- No banned words or phrases. Read `plugins/gw-command-center/references/banned-words.md` before writing: the word list ("lane" included), contrast titles, "card" for a slide, "match" for a drill, and "Contact Prep drills" not "mat drills". Before the gate, search each asset for a sentence that opens or closes on "not" and rewrite any that sets up a contrast.
+- No banned words or phrases. Read `plugins/gw-command-center/references/banned-words.md` before writing: the word list ("lane" included), contrast titles, "card" for a slide, "match" for a drill, and "Contact Prep drills" not "mat drills". Before the gate, search each asset for a sentence that opens or closes on "not" and rewrite any that sets up a contrast. Search also for the two pairs with no "not" in them: a "Most coaches do X." line answered by your own move, and a "X won't save him. He needs Y." pair (any "won't" line answered by the fix). State your move or the fix as the one claim.
 - Tough love. Coach in the trenches. Not a motivational poster.
 - Sign off all emails: Keep the Fire Burning, / Leech
 
@@ -167,8 +167,8 @@ regenerate it and do not contradict it. If it does not exist, create it:
   - Description: 2 short paragraphs, search terms front-loaded in the first two lines.
   - CHAPTERS block: `0:00 Intro` first, minute-marker inferred, roughly 15-25 chapters.
   - SHOW NOTES: 3-4 bullets, what the listener walks away able to do.
-  - Guest links, `Follow me: https://instagram.com/sleech72`, the three sponsor lines
-    (TrainHeroic 90-day trial link, Plyomat, Enduraphin team pricing), then the YouTube description block from `plugins/gw-command-center/references/insiders-offer.md` word for word.
+  - Guest links, `Follow me: https://instagram.com/sleech72`, then the YouTube description block from `plugins/gw-command-center/references/insiders-offer.md` word for word.
+    No sponsor lines (Scott's ruling R57, 2026-11-29: TrainHeroic and Plyomat ended 2026-11-02). A sponsor line comes back only on a new ruling.
 - **HELLOAUDIO section**: keyword-front episode title; 2-paragraph description; trimmed
   timestamp list (drop intro, sponsor breaks, where-to-find, outro); compact links block.
 - **After the YouTube upload** note: paste the unlisted link into the Insiders post's
