@@ -66,7 +66,7 @@ Write the markdown file using this exact structure. Keep it tight - every sectio
 
 Density: one line per item, and an item earns its line only if it changes what Scott does today. The section limits (one move, up to 2 in If You Have Time, one line per source) are ceilings, not targets. Omit an empty section rather than padding it. No word-count target: a short digest on a quiet morning is the correct output. Today's Seed Angles is exempt, it stays a verbatim paste.
 
-Rulings rule (Scott 2026-11-12): a question that only Scott can answer never goes in If You Have Time. It goes on the standing list in Step 2b, and the dashboard shows that list as the "Needs Your Ruling" board. Today's Move may point at the list by number ("**Answer** R4 and R5 on the Needs Your Ruling board") when his answer is the highest-leverage move of the day. Do NOT write a "Needs Your Ruling" section in the digest yourself: `scripts/build_dashboard_boards.py` renders the board from the list.
+Rulings rule (Scott 2026-11-12, bar added 2026-12-01): a question that only Scott can answer never goes in If You Have Time. When it passes the bar in Step 2b it goes on the standing list; when it fails the bar it goes nowhere in the digest. The list is in Step 2b, and the dashboard shows that list as the "Needs Your Ruling" board. Today's Move may point at the list by number ("**Answer** R4 and R5 on the Needs Your Ruling board") when his answer is the highest-leverage move of the day. Do NOT write a "Needs Your Ruling" section in the digest yourself: `scripts/build_dashboard_boards.py` renders the board from the list.
 
 Opportunity Radar rule: before writing, check `Gridiron Warrior/wiki/business/opportunity-radar.md`. If it gained a RUN-WITH-IT entry since the last digest (unchecked, score 80+), name it in its own line at the top of Today's Move: what the idea is, its score, and the save it came from. Scott decides same-week: build, park, or kill. If nothing new, say nothing.
 
@@ -648,15 +648,26 @@ This skill MUST finish in under 5 minutes wall-clock. Aggressive read discipline
 
 ### 2. Synthesize the digest into the markdown structure above
 
-### 2b. Put every new question for Scott on the standing rulings list
+### 2b. Put only the questions that pass the bar on the standing rulings list
 
-Read `wiki\system\open-rulings.md` and follow the rules at the top of that file. From today's inputs, collect each question that only Scott can answer: his number, his rule, his yes or no. The usual places:
+Read `wiki\system\open-rulings.md` and follow the rules at the top of that file. The bar there decides what is a ruling (Scott 2026-12-01: 87 rulings in 19 days was too many). From today's inputs, a question goes on the list only when only Scott can answer it AND it is one of these:
 
-- a seed angle with a `Needs:` bullet or a `repair:` next command that asks for Scott's own number, rule or voice note
-- a brief line that asks Scott to rule or decide (often under `## GW Application` or `## Already Decided`)
-- a pack, build or lane that today's log or status files say is blocked on his answer
+- money: a spend, a price, a bill, a contract term
+- a person: a guest, a sponsor, a hire, a partner
+- a public claim: a number or a statement that goes in public copy
+- a dated deadline: something expires or ships on a named date
+- a URI report fact only he knows, where a wrong guess means a reissue
+- a pack or build Scott already approved that today's log or status files say is stopped on his answer
 
-Compare each one by meaning against the Open and the Closed lists. Append only the new ones under `## Open`, one line per decision, in the file's shape (`- R<number> | YYYY-MM-DD | <question>`). Write the question as one plain sentence Scott can answer from his truck, then one short sentence on what the answer unblocks. Questions that hang on one answer share a line; independent questions get their own. Ceiling: 5 new lines a morning, the ones that block the most first.
+These never go on the list:
+
+- A brief idea with nothing blocked ("add X, yes or no?", often under `## GW Application`). The default is no. It stays in the brief.
+- An internal tooling idea (a check, a shared file, a plugin rule). It stays in the brief. A working session can make the change and record it as `DEFAULT`.
+- A coaching number for one seed angle (a `Needs:` bullet or a `repair:` next command that asks for Scott's own number, rule or voice note). It waits for the Monday batch.
+
+**Monday batch.** On a Monday only, grep `Needs:` in the last seven files in `Deliverables\_daily-seeds\`. Add at most 5 coaching-number questions from those bullets. Take the ones that cite a coach-demand signal id first, then the ones that repeat across seeds. Drop any question that Open, Closed or a wiki page in Scott's voice already answers.
+
+Compare each question by meaning against the Open and the Closed lists. Append only the new ones under `## Open`, one line per decision, in the file's shape (`- R<number> | YYYY-MM-DD | <question>`). Write the question as one plain sentence Scott can answer from his truck, then one short sentence on what the answer unblocks. Questions that hang on one answer share a line; independent questions get their own. Ceiling: 2 new lines a morning, plus the Monday batch of 5. The ceiling is not a target. Most mornings add nothing.
 
 Never reword, renumber, close or delete a line here. A task for Scott (sign in, plug in, record a film study) is not a ruling and stays out. If nothing new needs him, leave the file untouched.
 
