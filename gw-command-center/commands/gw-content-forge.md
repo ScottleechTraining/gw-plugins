@@ -332,13 +332,13 @@ Same as TRANSCRIPT MODE (see Step 2A.3).
 - Tweet 7 (CTA): The X / Twitter close from `plugins/gw-command-center/references/insiders-offer.md`, word for word, alone in the tweet. A course or Film Study pointer goes in tweet 6, never in the CTA tweet.
 
 **Asset 2: Twitter Thread #2 (Myth-Buster or Story Thread)**
-- Tweet 1 (Hook): "Most coaches get [topic] wrong." or a story opener. Under 280 chars.
+- Tweet 1 (Hook): The myth stated flat, as the claim the thread breaks, or a story opener. Never a "most coaches" line. Under 280 chars.
 - Tweets 2-4: The myth, the reality, the evidence. Or story beats. Under 280 chars.
 - Tweet 5: The lesson. Under 280 chars.
 - Tweet 6 (CTA): The same X close block, word for word, alone in the tweet. Thread #2's different angle lives in tweet 5.
 
 **Asset 3: Twitter Thread #3 (Quick-Hit Practical Thread)**
-- Tweet 1 (Hook): "Here are [3/5/7] things about [topic] most coaches never learn:" Under 280 chars.
+- Tweet 1 (Hook): The count and the payoff in your own words, e.g. "[3/5/7] things I check before [topic]:". Never a "most coaches" line. Under 280 chars.
 - Tweets 2-N: One practical, usable point each. Numbered. Short. Under 280 chars.
 - Final Tweet (CTA): The X close block, word for word, alone in the tweet.
 
