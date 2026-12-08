@@ -65,7 +65,9 @@ Before spawning any agents:
 1. List available photos in `C:\IMAGES\Football` and `C:\IMAGES\Gym`.
 2. Pick TWO photos per carousel, matched to the topic: a hero for the cover and a body photo for one body slide (photo floor, `references/style-packs.md`). Prefer a landscape body photo so it can carry a two-slide seamless spread. Mono Series carousels get a hero only.
 3. Never assign the same photo to two carousels in the batch, hero or body.
-4. Record the full assignment table (slug, style pack, one-line selection reason including the guard result, content-pack path, hero photo path, body photo path) before anything is spawned. This table is the source of truth for the whole run.
+4. **Tie-break (Scott 2026-12-08): fresh photos win ties.** Topic fit always comes first, so a weak new photo never beats a strong old one. When two or more photos fit the topic about equally, rank them: (a) a photo absent from `C:\IMAGES\.photo-usage.tsv` beats one listed there, and a photo used fewer times beats one used more; (b) then the newer file by CreationTime wins (CreationTime is the download date; LastWriteTime is the pin's original date, so never rank by it). Read the ledger once before picking. A missing ledger means no photo is used yet.
+5. Record the full assignment table (slug, style pack, one-line selection reason including the guard result, content-pack path, hero photo path, body photo path) before anything is spawned. This table is the source of truth for the whole run.
+6. After a carousel passes verification (section 4), append one line per assigned photo to `C:\IMAGES\.photo-usage.tsv`: `date<TAB>slug<TAB>hero|body<TAB>full photo path`. Create the file with the header `date	slug	role	path` if it is absent. Append only, never rewrite it. A carousel that fails or is skipped writes no line.
 
 ## 3. Build (spawn subagents at 3+ carousels)
 
