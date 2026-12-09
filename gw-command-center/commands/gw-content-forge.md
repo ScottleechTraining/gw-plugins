@@ -119,8 +119,9 @@ Ask (or infer from context):
 - **Podcast** — UPLOAD-KIT.md + 6-asset pack (two files, see PODCAST section)
 - **Film Study** — 5 assets
 - **Press Box** (ex Wildcat Webinar, renamed 2026-08-04) — 6 assets (includes guest share message)
+- **Monthly Live Q&A**: 2 assets (replay post + sales email to non-Insiders)
 
-If the user doesn't specify, check the transcript for clues: guest intro = podcast or Press Box, Scott solo presenting = Film Study.
+If the user doesn't specify, check the transcript for clues: guest intro = podcast or Press Box, Scott solo presenting = Film Study, Scott answering member questions and member plans live = Monthly Live Q&A.
 
 ### 2A.2: Read the Transcript
 
@@ -215,12 +216,19 @@ original, never stronger. Never quote transcript profanity in any asset.
 - Include the YouTube link placeholder: `[YOUTUBE LINK]`
 - No fluff.
 
-**Asset 3: Email Teaser to Full List**
-- Subject line: leads with the best insight from the session, not "Film Study recap"
-- 4-6 sentences. Leads with what Insiders coaches just learned.
-- Non-members feel what they're missing.
-- Ends with: "This is what we work on inside GW Insiders. Every course included. [LINK]"
+**Asset 3: Sales Email to Non-Insiders** (Scott 2026-12-08: this replaces the member reminder emails. Never draft a "Film Study is up" or "replies due" email to Insiders; members get the community post.)
+- Audience line at the top of the asset: `Send to: everyone on the list who is NOT an Insider. In Kit: all subscribers, then exclude all three member tags: "Purchased - MEMBERSHIP Insiders", "Legacy - Moved to Membership", "Purchased - GW Insiders". Check the count before you send. A legacy member must not get this email: it says $49.`
+- Subject line: lowercase, 3 to 6 words, the best insight from the session. Never "Film Study recap". Give 3 alternates.
+- 130 to 200 words. Five beats, in this order:
+  1. **The tease.** One teaching point from the transcript, given away in full with its numbers, so the email is worth opening on its own.
+  2. **What Insiders got.** Two or three more things from the session, named and not taught. Use what the transcript says, nothing else.
+  3. **The job.** What members are doing with it this week (the worksheet, the prompt in Questions), when the session gives one.
+  4. **The live.** The next Monthly Live Q&A, with its date and 9pm ET, and what happens in it. Find the date in the transcript first (Scott says it on camera), then in the month's delivery plan (`Gridiron Warrior/Deliverables/projects/insiders-*-delivery/<MONTH>.md`, "The month" table). No date in either: write "this month" and say so in Gates. Never guess a date.
+  5. **Join now.** What a coach who joins today still gets this month (the Film Studies already posted, the month's worksheet, time to post before the live). Then `$49 a month.` on its own line.
+- The fear of missing out comes from real, dated things only: the live date, the replies-due date, what is already posted. No discount, no bonus, no countdown, no deadline the plan does not state.
+- Ends with the Email close from `references/insiders-offer.md`, word for word, with the checkout link.
 - Sign off: Keep the Fire Burning, / Leech
+- It is a draft. Nothing goes into Kit until Scott says so (kit-guardrails).
 
 **Asset 4: Twitter Thread**
 - Tweet 1: Hook. Bold coaching truth pulled from the session. Under 280 chars.
@@ -232,6 +240,24 @@ original, never stronger. Never quote transcript profanity in any asset.
 - 3-4 sentences. Tease the content without giving it all away.
 - CTA: "Comment INSIDERS and I'll send you the link."
 - Max 3 hashtags.
+
+---
+
+### MONTHLY LIVE Q&A (2 assets)
+
+Scott 2026-12-08: the live transcript gets a sales email to non-Insiders too. With the two Film Study emails, that is three sales emails a month.
+
+**Asset 1: Replay Post** (for Presentations, Replays, and Podcasts)
+- The month's delivery plan (`Gridiron Warrior/Deliverables/projects/insiders-*-delivery/<MONTH>.md`) holds the replay post with blank timestamps. Fill it from the transcript: one line per question and per plan Scott went over. No plan file: write the title, a 2-sentence description and the timestamps.
+- Name no member and no school. Write "Case 1: a 3-day high school plan", never the coach.
+
+**Asset 2: Sales Email to Non-Insiders**
+- Same audience line, subject rule, length, fear-of-missing-out rule, Email close, sign-off and draft-only rule as Film Study Asset 3. Five beats, in this order:
+  1. **The tease.** One question a coach asked, and Scott's answer in full with its numbers. Write "a coach asked". Never a member's name, school, or a detail that points to one.
+  2. **What else happened.** The other questions and the plans Scott fixed, named and not answered.
+  3. **The replay.** It is inside now, with timestamps.
+  4. **What is next.** Next month's theme, the date of its first Film Study and the next Monthly Live Q&A date, from next month's delivery plan. No plan or no date: say what the transcript says and note it in Gates. Never guess a date.
+  5. **Join now.** What a coach who joins today gets: the replay, this month's Film Studies and worksheet, and a seat before next month starts. Then `$49 a month.` on its own line.
 
 ---
 
@@ -278,7 +304,7 @@ original, never stronger. Never quote transcript profanity in any asset.
 
 Save to: `C:/Claude Projects/Gridiron Warrior/Deliverables/_inbox/[CONTENT-TYPE]-[TOPIC-SLUG]/[CONTENT-TYPE]-[TOPIC-SLUG]-[YYYY-MM-DD].md`
 
-Where `[CONTENT-TYPE]` is `podcast`, `film-study`, or `press-box`. Creates the `_inbox/` folder if it doesn't exist.
+Where `[CONTENT-TYPE]` is `podcast`, `film-study`, `live-qa`, or `press-box`. Creates the `_inbox/` folder if it doesn't exist.
 
 Then jump to Step 4 (Wiki Update) and Step 5 (Report).
 
