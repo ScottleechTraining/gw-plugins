@@ -21,7 +21,7 @@ Counts verified against disk 2026-08-08 (`ls skills/*/` and `ls commands/*.md`).
 | `leech-letter-editor` | Edit/ghostwrite the weekly Saturday Leech Letter in Scott's voice |
 | `gw-substack-forge` | Long-form Substack article engine in Scott's voice |
 | `gw-youtube-takeaways` | YouTube/notebook → 8 takeaways + GW 10x insight + branded PDF + Drive upload. Native `notebooklm` MCP (v0.3.0+); Chrome MCP archived as fallback. |
-| `gw-image-forge` | OpenAI Images (`gpt-image-2`) image generation, SI 1987 / Tri-X 400 aesthetic, B&W default + cinematic color mode |
+| `gw-image-forge` | OpenAI Images (`gpt-image-2`) or Codex CLI on the ChatGPT plan (`provider`, default `auto`) image generation, SI 1987 / Tri-X 400 aesthetic, B&W default + cinematic color mode |
 | `ig-carousel` | Editable HTML Instagram carousels with PNG/PDF export, 7 active style packs (plus 2 legacy paper specs), Vitesse Bold embedded |
 | `jedi-council` | 5-advisor multi-agent council for strategic decisions (Karpathy LLM Council pattern) |
 | `pdf` | Read, edit, form-fill, convert PDFs |
@@ -120,7 +120,7 @@ These skills rely on tooling outside the plugin:
 
 | Skill | Dependency | Install |
 |---|---|---|
-| `gw-image-forge` | `OPENAI_API_KEY` in `C:\Claude Projects\Gridiron Warrior\scripts\.env` | Get key from https://platform.openai.com/api-keys, add billing |
+| `gw-image-forge` | `OPENAI_API_KEY` in `C:\Claude Projects\Gridiron Warrior\scripts\.env`, or `codex` CLI signed in to ChatGPT | Get key from https://platform.openai.com/api-keys, add billing; or run `codex login` |
 | `pdf` | `pypdf`, `reportlab` | `pip install pypdf reportlab` |
 | `pptx` | `soffice` (LibreOffice) for PDF conversion | Install LibreOffice; everything else works without it |
 | `gw-youtube-takeaways` | `reportlab` for PDF, native `notebooklm` MCP (`mcp__notebooklm__*`) for extraction, `Claude in Chrome` MCP as legacy fallback | Already in stack. Run `nlm login` once if auth expires |
@@ -222,6 +222,7 @@ After this, the router has exactly one source for every GW skill, the plugin. Th
 | **0.41.20** (2026-10-27) | `gw-seed-writer` may source angles from the daily S&C brief (row added after the fact; the 0.41.20 ship skipped the table). |
 | **0.41.22** (2026-11-01) | `references/insiders-offer.md`: the monthly live is "Monthly Live Q&A" (9pm ET), never "Two-Minute Drill"; "Two-Minute Drill" and "The Press Box" added to Never write, with the real Thinkific space names (Scott 2026-10-27, applied from the 2026-11-01 weekly synthesis). |
 | **0.42.7** (2026-11-16) | `gw-sc-research` brief frontmatter: `source_count` now has one meaning, the total sources in the routed notebook(s) after the run's adds (health = the health notebook, master = the sum of every master). Briefs from 11-11 to 11-16 wrote 320, 319 and 14 for the same field. |
+| **0.46.0** (2026-12-13) | `gw-image-forge` gets a second picture route: the Codex CLI on the ChatGPT plan, no API credits. New config key `provider` (`auto` default, `api`, `codex`; env `GW_IMAGE_PROVIDER`). `auto` falls back to Codex when the key is missing or the API is out of credits. Edits stay API only. Tests in `scripts/test_generate.py`. |
 | **0.45.2** (2026-12-13) | Skill tune, proposal 1 of the 2026-12-13 weekly synthesis (Scott approved). `commands/gw-content-forge.md` Thread 2, Tweet 1: the hook is the wrong belief in a coach's own words, with no "Myth:" label and no answer in the same tweet. The voice gate caught a "Myth: X. Y." contrast hook on 12-07 and 12-13, both after the 0.44.2 edit. |
 | **0.45.1** (2026-12-12) | No hashtags on an Instagram caption, ever (Scott 2026-12-12: he has never posted one). `commands/gw-content-forge.md`: every Instagram caption rule says no hashtags (was "Max 3 hashtags"); YouTube description hashtags unchanged. `skills/gw-voice-gate/SKILL.md`: Check 8 fails a caption with a hashtag. `skills/ig-carousel/references/copy-record.md`: the saved caption never carries one. Vault side: `split_captions.py` strips them and `carousel_package review` refuses them. |
 | **0.45.0** (2026-12-08) | Film Study sales rhythm (Scott 2026-12-08: no reminder emails to Insiders; a sales email to non-Insiders from each Film Study transcript). `commands/gw-content-forge.md`: Film Study Asset 3 is now "Sales Email to Non-Insiders": the tease taught in full, what Insiders got, the job, the Monthly Live Q&A date, join now at $49, with a Kit send-to line that excludes the three member tags. The forge never drafts a member reminder email. New transcript content type Monthly Live Q&A (2 assets): the replay post with timestamps and a sales email to non-Insiders, with no member named. |

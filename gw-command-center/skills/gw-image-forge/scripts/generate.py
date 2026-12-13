@@ -7,6 +7,14 @@ from C:\\Claude Projects\\Gridiron Warrior\\scripts\\send_lint_email.py.
 
 Stdlib only. No pip install.
 
+Two picture routes, picked by config key "provider" (or env GW_IMAGE_PROVIDER when the
+config has none; default "auto"):
+    "api"   - OpenAI Images API, paid per picture, needs OPENAI_API_KEY.
+    "codex" - Codex CLI on the ChatGPT plan, no API credits. Never reads the key.
+              Generation only: edits are refused (see run_codex).
+    "auto"  - API first. Falls back to Codex when the key is missing or the API
+              answers HTTP 429 with a credit error. Any other API failure stays a failure.
+
 Usage:
     python generate.py --config config.json
     python generate.py --config -   # read from stdin
@@ -40,7 +48,11 @@ import argparse
 import base64
 import json
 import os
+import re
+import shutil
+import subprocess
 import sys
+import tempfile
 import time
 import urllib.error
 import urllib.request
@@ -55,6 +67,14 @@ EDIT_URL = "https://api.openai.com/v1/images/edits"
 VALID_SIZES = {"1024x1024", "1024x1536", "1536x1024", "auto"}
 VALID_QUALITY = {"low", "medium", "high", "auto"}
 VALID_EDITS = {"cutout", "background"}
+VALID_PROVIDERS = {"auto", "api", "codex"}
+CREDIT_ERRORS = ("insufficient_quota", "credit_balance_exhausted", "billing_hard_limit_reached")
+CODEX_IMAGES = Path.home() / ".codex" / "generated_images"
+CODEX_JUNK = ("rmcp::", "codex_mcp_startup", "<!DOCTYPE")
+
+
+class CreditError(RuntimeError):
+    """API answered 429 with a credit error: no point retrying, auto may fall back."""
 
 # Hard rule for the edit step: work on the frame AROUND the athlete, never the athlete.
 # Sent with every edit. Do not weaken. No AI avatar of Scott, ever.
@@ -143,12 +163,17 @@ def validate_config(cfg: dict) -> dict:
     if not 1 <= n <= 4:
         raise ValueError(f"Invalid n={n}; must be between 1 and 4")
 
+    provider = cfg.get("provider") or os.environ.get("GW_IMAGE_PROVIDER", "").strip() or "auto"
+    if provider not in VALID_PROVIDERS:
+        raise ValueError(f"Invalid provider {provider!r}; must be one of {sorted(VALID_PROVIDERS)}")
+
     return {
         "name": name,
         "prompt": prompt,
         "size": size,
         "quality": quality,
         "n": n,
+        "provider": provider,
         "edit": edit,
         "image": str(image) if image else None,
         "transparent": bool(cfg.get("transparent", False)),
@@ -216,6 +241,8 @@ def call_openai(cfg: dict, api_key: str) -> list[bytes]:
                 err_body = e.read().decode("utf-8", errors="replace")
             except Exception:
                 pass
+            if e.code == 429 and any(c in err_body for c in CREDIT_ERRORS):
+                raise CreditError(f"HTTP 429 from OpenAI: {err_body}") from e
             last_err = RuntimeError(f"HTTP {e.code} from OpenAI: {err_body}")
             if e.code == 429 and attempt == 1:
                 # Single retry with 5s backoff on rate limit
@@ -228,6 +255,52 @@ def call_openai(cfg: dict, api_key: str) -> list[bytes]:
 
     # Unreachable in practice but keeps mypy quiet.
     raise last_err or RuntimeError("Unknown failure")
+
+
+def find_codex_png(output: str, images_root: Path = CODEX_IMAGES) -> bytes:
+    """Return the newest PNG Codex saved for THIS session. Never scans other sessions."""
+    m = re.search(r"session id:\s*([0-9a-fA-F-]{36})", output)
+    pngs = sorted((images_root / m.group(1)).glob("*.png"), key=lambda f: f.stat().st_mtime) if m else []
+    if not pngs:
+        tail = [ln[:300] for ln in output.splitlines() if ln.strip() and not any(j in ln for j in CODEX_JUNK)][-15:]
+        why = "no PNG for session " + m.group(1) if m else "no session id in Codex output"
+        raise RuntimeError(f"Codex made no picture ({why}). Last lines:\n" + "\n".join(tail))
+    return pngs[-1].read_bytes()
+
+
+def run_codex(cfg: dict) -> list[bytes]:
+    """Make cfg['n'] pictures through the Codex CLI (ChatGPT plan), one call each."""
+    # ponytail: generation only. The edit step's rule (athlete pixels never redrawn) is unproven
+    # through Codex, so edits need the API. Lift it after a Codex edit passes the same
+    # side-by-side check the API edit got on 2026-11-18.
+    if cfg.get("edit"):
+        raise RuntimeError("Edits (cutout/background) need the OpenAI API with credits; the Codex route makes new pictures only.")
+    exe = shutil.which("codex")
+    if not exe:
+        raise RuntimeError("codex CLI not found on PATH. Install it and run `codex login` (ChatGPT plan).")
+    lines = [
+        "Use your built-in image generation tool to generate exactly ONE image.",
+        "Do not run shell commands. Do not write or edit any file.",
+        f"Size: {cfg['size']}." if cfg["size"] != "auto" else "",
+        f"Quality: {cfg['quality']}.",
+        "Image prompt:",
+        cfg["prompt"],
+        "When done, print the saved file path.",
+    ]
+    prompt = "\n".join(ln for ln in lines if ln)
+    images = []
+    for _ in range(cfg["n"]):
+        work = tempfile.mkdtemp(prefix="gw-forge-codex-")
+        try:
+            proc = subprocess.run(
+                [exe, "exec", "--skip-git-repo-check", "--ignore-user-config", "--ephemeral", "-s", "read-only", "-"],
+                input=prompt, cwd=work, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                text=True, encoding="utf-8", errors="replace", timeout=420,
+            )
+        finally:
+            shutil.rmtree(work, ignore_errors=True)
+        images.append(find_codex_png(proc.stdout or ""))
+    return images
 
 
 def write_pngs(cfg: dict, images: list[bytes]) -> list[Path]:
@@ -290,29 +363,49 @@ def main() -> int:
             "edit": cfg["edit"],
             "image": cfg["image"],
             "model": MODEL,
+            "provider": cfg["provider"],
         }
         print(json.dumps(preview, indent=2))
         return 0
 
-    load_env_file()
-    api_key = os.environ.get("OPENAI_API_KEY", "").strip()
-    if not api_key:
-        print(
-            "OPENAI_API_KEY missing. Add it to "
-            + str(ENV_FILE)
-            + " as `OPENAI_API_KEY=sk-...`",
-            file=sys.stderr,
-        )
-        return 3
+    provider = cfg["provider"]
+    images = None
+    if provider != "codex":
+        load_env_file()
+        api_key = os.environ.get("OPENAI_API_KEY", "").strip()
+        if not api_key and provider == "api":
+            print(
+                "OPENAI_API_KEY missing. Add it to "
+                + str(ENV_FILE)
+                + " as `OPENAI_API_KEY=sk-...`",
+                file=sys.stderr,
+            )
+            return 3
+        if not api_key:
+            print("auto: OPENAI_API_KEY missing, falling back to Codex (ChatGPT plan).", file=sys.stderr)
+        else:
+            try:
+                images = call_openai(cfg, api_key)
+                provider = "api"
+            except CreditError as e:
+                if provider == "api":
+                    print(f"Image generation failed: {e}", file=sys.stderr)
+                    return 4
+                print("auto: OpenAI API is out of credits (HTTP 429), falling back to Codex (ChatGPT plan).", file=sys.stderr)
+            except Exception as e:
+                print(f"Image generation failed: {e}", file=sys.stderr)
+                return 4
 
-    try:
-        images = call_openai(cfg, api_key)
-    except Exception as e:
-        print(f"Image generation failed: {e}", file=sys.stderr)
-        return 4
+    if images is None:
+        provider = "codex"
+        try:
+            images = run_codex(cfg)
+        except Exception as e:
+            print(f"Image generation failed (codex): {e}", file=sys.stderr)
+            return 4
 
     paths = write_pngs(cfg, images)
-    print(json.dumps({"paths": [str(p) for p in paths]}))
+    print(json.dumps({"paths": [str(p) for p in paths], "provider": provider}))
     return 0
 
 

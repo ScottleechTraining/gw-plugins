@@ -251,7 +251,7 @@ Documentary sports journalism photograph. Captured during a real training sessio
 7. Append the Reality Layer paragraph (verbatim)
 8. Show Scott the constructed prompt
 9. If Scott wants to iterate: shell with `--dry-run` first (costs $0)
-10. When he approves: shell live, write the PNG, report the path
+10. When he approves: shell live, write the PNG, report the path and the `provider` from the output
 
 **Do NOT ask clarifying questions about style descriptors.** The era preset locks the look. Only ask about platform, mode, or era when truly ambiguous.
 
@@ -287,7 +287,28 @@ On `3`, tell Scott to add the key to the .env file. Don't try to work around it.
 
 On `429` (rate limit), the script retries once automatically with 5s backoff before failing.
 
+A `429` that says the account is out of credits (`insufficient_quota`, `credit_balance_exhausted`, `billing_hard_limit_reached`) gets no retry. With `provider: "auto"` the script falls back to Codex and prints one line on stderr. With `provider: "api"` it exits `4`.
+
+On the Codex route, exit `4` means Codex made no picture. The error shows the last Codex lines. Check `codex login status`, then try again.
+
 ---
+
+## Picture Route (provider)
+
+The script has two ways to make a picture. Set `provider` in the config. With no `provider` key, the script reads the `GW_IMAGE_PROVIDER` environment variable. With neither, it uses `auto`.
+
+- `api`: the OpenAI Images API (`gpt-image-2`). It costs money per picture and needs `OPENAI_API_KEY`.
+- `codex`: the Codex CLI on Scott's ChatGPT plan. No API credits. It never reads the key. The plan has a usage limit.
+- `auto` (default): try the API first. If the key is missing or the API is out of credits, use Codex.
+
+The output JSON names the route used: `{"paths": [...], "provider": "api"}` or `"codex"`. `--dry-run` shows the route too.
+
+Codex limits (verified 2026-12-13):
+
+- Codex needs `codex` on PATH and `codex login` done with the ChatGPT account.
+- One picture takes about one minute. `n` pictures run one after the other.
+- Codex does not keep the exact size. A `1024x1024` request came back 1254x1254. The shape matches.
+- The edit step does not work on the Codex route. Edits need the API with credits.
 
 ## Edit Step (real photo in, frame around the athlete changed)
 
