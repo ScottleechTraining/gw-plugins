@@ -67,6 +67,11 @@ The draft speaks to a time-strapped high school football and S&C coach.
 - Flag anything addressed to athletes ("get your reps in", "coach put you through") or to marketers ("your funnel", "your audience", "conversion rate").
 - Note the line and rewrite it to speak to the coach.
 
+### Check 8: Hashtags in an Instagram caption
+Applies to every Instagram caption, carousel or reel. Scott never posts hashtags (rule 2026-12-12).
+- Search the caption for a `#` followed by a letter (`#footballcoach`). A hit is a FAIL. Delete the hashtag and any line that held only hashtags.
+- `#1` and other number signs are not hashtags. YouTube descriptions are out of scope.
+
 ## Output format
 
 No em-dashes anywhere in your own output.

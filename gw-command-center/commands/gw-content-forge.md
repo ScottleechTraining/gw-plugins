@@ -185,8 +185,7 @@ regenerate it and do not contradict it. If it does not exist, create it:
 1. Twitter Thread #1 (teaching)
 2. Twitter Thread #2 (myth-buster or story)
 3. Instagram Carousel #1 slide text + caption (teaching; legacy caption CTA "Comment PODCAST
-   and I'll send you the link."; opted-in CTA follows its brief; max 3 hashtags `#footballcoach #strengthandconditioning
-   #gridironwarrior`)
+   and I'll send you the link."; opted-in CTA follows its brief; no hashtags, ever)
 4. Instagram Carousel #2 slide text + caption (quote carousel or myths-vs-reality)
 5. Email announcement (subject lowercase 4-6 words, curiosity or tension; leads with the
    episode's best insight; CTA listen to the episode; soft Insiders close; sign off
@@ -239,7 +238,7 @@ original, never stronger. Never quote transcript profanity in any asset.
 - First line is the hook.
 - 3-4 sentences. Tease the content without giving it all away.
 - CTA: "Comment INSIDERS and I'll send you the link."
-- Max 3 hashtags.
+- No hashtags. Ever. An Instagram caption ends on the CTA.
 
 ---
 
@@ -289,7 +288,7 @@ Scott 2026-12-08: the live transcript gets a sales email to non-Insiders too. Wi
 - Lead with the guest's credibility or best quote.
 - 3-4 sentences.
 - CTA: "Comment INSIDERS and I'll send you the link."
-- Max 3 hashtags.
+- No hashtags. Ever. An Instagram caption ends on the CTA.
 
 **Asset 6: Guest Share Message**
 - Short text Scott sends to the guest directly (text or DM format).
@@ -370,7 +369,7 @@ Same as TRANSCRIPT MODE (see Step 2A.3).
 
 **Asset 4: Instagram Carousel #1 (Teaching Carousel)**
 
-For opted-in carousels, follow the pre-draft brief and chosen archetype. The seven-slide outline and product/comment CTA below are legacy defaults and fallback structure, never an override of that brief. Keep the caption's hook-first voice and hashtag limit.
+For opted-in carousels, follow the pre-draft brief and chosen archetype. The seven-slide outline and product/comment CTA below are legacy defaults and fallback structure, never an override of that brief. Keep the caption's hook-first voice. No hashtags in any Instagram caption.
 
 Legacy/fallback slide text:
 - Slide 1 (Cover): Bold headline. Topic name. Hook question or statement.
@@ -378,7 +377,7 @@ Legacy/fallback slide text:
 - Slide 6 (Common Mistake): "The #1 mistake I see:" followed by the most impactful mistake.
 - Slide 7 (CTA): Push to Insiders or relevant course.
 
-Caption: Hook first line. 3-4 sentences. CTA: "Comment INSIDERS and I'll send you the link." Max 3 hashtags: `#footballcoach #strengthandconditioning #gridironwarrior`
+Caption: Hook first line. 3-4 sentences. CTA: "Comment INSIDERS and I'll send you the link." No hashtags. Ever.
 
 **Asset 5: Instagram Carousel #2 (Quote or Myths vs. Reality)**
 

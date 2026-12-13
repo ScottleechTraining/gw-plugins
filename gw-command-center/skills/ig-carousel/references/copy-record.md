@@ -88,6 +88,8 @@ The runtime assembler injects its copy-aware browser helper and Save Changes int
 
 Style-only changes use `--restyle-from`, preserving the complete saved record and exact wording, including caption and CTA. Reflow or resize text; do not shorten it to fit. Never reconstruct a restyle from the pack. An action POLISH note (`action: save`, `action: share`, `action: conversation`, or `action: conversion`, optionally followed by `. user note`) requires a new brief and a coordinated body/caption/CTA rewrite via `--rewrite-from ... --copy ...`. Retain `deck_id`, `variant_id`, and `source_pack`; this is the same deck, not a new identity. Run voice/message gates and require re-review. Never clear approval/polish state yourself or publish a reroll automatically.
 
+The `caption` never carries a hashtag (Scott 2026-12-12: he has never posted one). Drop any hashtag the source pack or an older saved record holds; that is the one wording change a restyle makes. `python -m scripts.gwqueue.carousel_package review TOPIC` refuses a caption with a hashtag.
+
 For in-place replacements, the assembler renders and verifies the candidate before swapping it into the destination and backs up the old HTML by content hash. Use that replacement path rather than overwriting the live file yourself. A failed render or verification leaves the prior HTML in place; a successful replacement still requires a fresh review snapshot and approval before managed shipping. The backup is recovery history, not another selected master.
 
 ## Claim Coverage
