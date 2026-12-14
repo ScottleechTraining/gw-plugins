@@ -85,6 +85,7 @@ phase, new interaction) or it does not get built.
 - Printable `@media print` view; sign-off "Keep the Fire Burning. - Leech" + Insiders CTA.
 - Design tokens: --ink:#1a2742, --gold:#c0902f, --steel:#5b6472, --line:#d1d5db, stoplight --high:#dc2626 / --low:#10b981 / --amber:#f59e0b; fonts Oswald + Anton; navy .hero header; back-breadcrumb to /tools/.
 - For Toolbox builds, never use the legacy `_shared/gw-tools.css` black/stoplight system - deprecated here. (Insiders deep-dive pages under /tools/ still reuse it via /gw-advanced-scouting; that is a different surface.)
+- Polish standard (Scott 2026-12-14): every interactive build obeys the 20 rules in `plugins/gw-command-center/skills/web-polish/references/polish-rules.md`. Read it before writing the CSS and build the rules in: button labels never wrap, nothing scrolls sideways at 320px, every fade is an eased ramp, every gray is a cool gray built on `--ink`, five font sizes at most, the focus ring stays, full-height sections use `svh`, shadows on navy or gold are tinted, status colors are the stoplight tokens above, and the head carries a real title, description, Open Graph tags and a 1200x630 preview image. The tokens and fonts in this rule outrank a polish rule on color and type.
 
 **Rule 5 - EVERY FREEBIE ENTERS THE LEDGER.**
 New freebies are pending until Scott reviews them on freebies.html
@@ -135,7 +136,7 @@ Read the retire and edit notes in `Deliverables/_system/review/freebie-decisions
 2. **Start point.** Copy `Deliverables\_templates\_interactive_template.html` if its shell fits; otherwise write fresh. Either way the result obeys Rule 4: single self-contained file, vanilla JS, no framework, no build step, design tokens and fonts exactly as Rule 4 lists them, navy `.hero` header, back-breadcrumb to `/tools/`, printable `@media print` view, sign-off `Keep the Fire Burning. - Leech` plus the Step 3 CTA.
 3. **The interaction is the freebie.** The coach must put something in and get a decision out (calculate, sort, time, score). If you cannot name the input and the decision in one sentence, the teaching is list-shaped: use the markdown path instead. Put the non-trivial logic in pure functions with a `module.exports` guard for headless tests, and wire a `?demo=1` URL hook that pre-fills a realistic scenario.
 4. **Lead capture per Rule 4.** fetch() POST to the shared free-rack Kit form `9647774`; gate state in `tb_email` / `tb_unlocked` localStorage; tool state under `gw-{tool}-{purpose}` keys only.
-5. **Render and exercise it before calling it done.** Open the built file in the browser, load `?demo=1`, click through the interaction, and look at the result. A tool that has not been rendered and clicked is not built. Fix what you see, then re-check.
+5. **Render and exercise it before calling it done.** Open the built file in the browser, load `?demo=1`, click through the interaction, and look at the result. A tool that has not been rendered and clicked is not built. Fix what you see, then re-check. Then run the polish pass from the `web-polish` skill on the same render: evaluate `plugins/gw-command-center/skills/web-polish/scripts/polish_check.js` in the page at 375 and 1280 wide (plus 320 for sideways scroll), read both screenshots for the rules that need eyes, and fix until the script returns no FAIL. A build with a polish FAIL is not built.
 6. **Enter the ledger.** Regenerate the review page so the build lands in front of Scott: `cd "C:/Claude Projects/Gridiron Warrior"` then `python -m scripts.gwqueue.build_freebie_review_page`. Rule 5 applies: it shows in the Ready lane until Scott approves the asset on freebies.html. Asset approval is still not distribution.
 
 #### Markdown path (Rule 1 exception only)
@@ -224,6 +225,7 @@ Tell him:
 3. The hook headline
 4. Voice check result (clean | rewrote N times | failed)
 5. One-line description of the strongest teaching point in the freebie
+6. Interactive builds only: the polish pass result (`Polish pass: 20/20`, or the rule numbers that do not apply and any WARN left in place with its reason)
 
 ## Hard rules — what this command MUST NOT do
 

@@ -429,6 +429,20 @@ Before outputting HTML, verify:
 
 ---
 
+## Polish Pass (slide subset of the web polish standard)
+
+Scott's polish standard (2026-12-14) lives in `skills/web-polish/references/polish-rules.md` in this plugin. Seven of its twenty rules apply to a static slide. Check them with the Visual Brain list above before outputting HTML, and again on the rendered PNGs. The chosen pack's section in `references/style-packs.md` outranks every line here: where a pack sets a color, a size, an overlay token or a treatment, the pack wins and this pass only governs how it is applied.
+
+- **Alignment lines (rule 1).** On each slide, count the left edges that text and shapes start on. Two is the target: the safe-zone margin and one indent. A third needs a reason the pack names (a numbered column, a spread). A slide that feels off usually has one stray edge. Move it onto an existing one. Hold the same margin edge on every slide so the swipe does not jitter.
+- **One gray temperature (rule 4).** Every neutral on a slide leans the way the pack's palette leans, warm or cool. Never add a gray that is not a pack token or a tint of one.
+- **Eased gradients (rule 6).** Any fade that ends at nothing (a photo fading into the slide color, a scrim that dies out) uses the multi-stop eased ramp from rule 6 of the reference and ends at the same color at zero alpha. No two-stop fade to transparent. The capture library renders multi-stop gradients, so this exports clean. A pack's own overlay token is the pack's law and stays as written. Look at the exported PNG for a visible line where a fade ends.
+- **Five font sizes (rule 12).** Five text sizes at most across the deck, counting the pack's sizes. Exempt: the Mega-Cover auto-fit and any line Scott resized by hand.
+- **No thin small text (rule 16).** No weight under 400 on any text smaller than 40px on the 1080 canvas. In the feed that text shows at about a third of its canvas size.
+- **Tinted shadows (rule 19).** Text never carries a shadow (Visual Brain). Where a pack allows a shadow on a shape or a photo, its color is a darker shade of the surface it falls on, never gray or black on a colored slide. Build it as a box shadow, never as a filter, which is dropped at export (Known trap 6).
+- **Hanging quote marks (rule 20).** On a quote slide the opening mark hangs in the margin so the first letter lines up with the lines under it. Build it with a negative text indent or an absolutely positioned mark. Chromium ignores the hanging-punctuation property, so do not rely on it. Real curly quotes only.
+
+---
+
 ## Content Rules
 
 - Scott's brand voice (see Visual Brain)
