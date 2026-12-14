@@ -369,7 +369,7 @@ Same as TRANSCRIPT MODE (see Step 2A.3).
 
 **Asset 4: Instagram Carousel #1 (Teaching Carousel)**
 
-For opted-in carousels, follow the pre-draft brief and chosen archetype. The seven-slide outline and product/comment CTA below are legacy defaults and fallback structure, never an override of that brief. Keep the caption's hook-first voice. No hashtags in any Instagram caption.
+For opted-in carousels, follow the pre-draft brief and chosen archetype. The seven-slide outline and product/comment CTA below are legacy defaults and fallback structure, never an override of that brief. Keep the caption's hook-first voice. No hashtags in any Instagram caption. **Leech Letters close (Scott 2026-12-13).** Every carousel caption whose action is `save`, `share` or `conversation` ends with this line, word for word, on its own line: `Comment LETTER and I'll send you Leech Letters.` The product is named Leech Letters, every time. Never write "free Saturday letter", "free weekly letter" or "my newsletter" in its place. A `conversion` caption keeps its offer CTA and carries no LETTER line; an Insiders conversion caption closes on `Comment INSIDERS and I'll send you the link.` One keyword per caption, never two. The on-slide `cta.text` stays the action ask (save, send, answer); the LETTER line lives in the caption only. LETTER is live in ManyChat (Scott 2026-12-13).
 
 Legacy/fallback slide text:
 - Slide 1 (Cover): Bold headline. Topic name. Hook question or statement.
@@ -385,7 +385,7 @@ Opted-in: honor Carousel #2's own brief and archetype. Otherwise choose whicheve
 - *Option A (Quote Carousel):* Key quote on slide 1, why it matters on slides 2-4, CTA on slide 5.
 - *Option B (Myths vs. Reality):* "What You Think vs. What Actually Works" format. 3 myths busted. CTA.
 
-Caption: same rules as Asset 4, with the opted-in action taking precedence over the legacy product CTA.
+Caption: same rules as Asset 4, with the opted-in action taking precedence over the legacy product CTA. The Leech Letters close above applies to Carousel #2 the same way.
 
 **Asset 6: Reel Ideas (trial reel scripts: 1 body, 3 hooks)**
 

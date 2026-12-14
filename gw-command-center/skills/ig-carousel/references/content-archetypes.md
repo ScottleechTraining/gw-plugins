@@ -86,6 +86,14 @@ Pattern: "Comment WORD and I'll send you X." X is a real asset: a freebie PDF, t
 
 ---
 
+## Leech Letters close (caption, Scott 2026-12-13)
+
+**Leech Letters close (Scott 2026-12-13).** Every carousel caption whose action is `save`, `share` or `conversation` ends with this line, word for word, on its own line: `Comment LETTER and I'll send you Leech Letters.` The product is named Leech Letters, every time. Never write "free Saturday letter", "free weekly letter" or "my newsletter" in its place. A `conversion` caption keeps its offer CTA and carries no LETTER line; an Insiders conversion caption closes on `Comment INSIDERS and I'll send you the link.` One keyword per caption, never two. The on-slide `cta.text` stays the action ask (save, send, answer); the LETTER line lives in the caption only. LETTER is live in ManyChat (Scott 2026-12-13).
+
+This is the one automated keyword on a teaching deck: ManyChat answers LETTER. The manual rule in the section above still holds for every other comment word.
+
+---
+
 ## Anti-drift
 
 This file is the only place archetypes are defined. SKILL.md points here and never hardcodes archetype names, outcomes, or structures. If your mental model of the archetype list doesn't match this file, trust the file.
