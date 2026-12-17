@@ -114,8 +114,8 @@ Read `C:\Claude Projects\CLAUDE.md`. Internalize:
 Read the wiki entity pages to decide where this freebie funnels. Priority order:
 
 1. **Insiders ($49 a month, every course included)** — default. Always works. Use unless a course is a clearly better fit.
-2. **Contact Prep ($87)** — if the topic is physicality, tackling, partner drills, violence-as-skill, OL/DL.
-3. **Scores and Stops ($97)** — if the topic is agility, space creation, closing space, decision-making.
+2. **Contact Prep ($27)** — if the topic is physicality, tackling, partner drills, violence-as-skill, OL/DL.
+3. **Scores and Stops ($27)** — if the topic is agility, space creation, closing space, decision-making.
 4. **Gridiron Warrior 2.0 ($197)** — if the topic is summer programming, full-team S&C, season-long programs.
 
 Decide one. Name it in Step 6 report so Scott knows the funnel direction.
@@ -190,8 +190,8 @@ No bullet salad. Read like a coach talking to a coach after practice.]
 [2-3 sentences pitching the funnel target picked in Step 3. Include the price. Include a link placeholder Scott can swap in. Specific to the offer:
 
 - Insiders: the X / Twitter close from `plugins/gw-command-center/references/insiders-offer.md`, word for word, with `[LINK]` in place of the URL. Read the file first; never write the Insiders offer from memory.
-- Contact Prep: "$87. 60+ videos. Three-phase progression. [LINK]"
-- Scores and Stops: "$97. Agility drills for creating and closing space. [LINK]"
+- Contact Prep: "$27. 60+ videos. Three-phase progression. [LINK]"
+- Scores and Stops: "$27. Agility drills for creating and closing space. [LINK]"
 - GW 2.0: "$197. Win the summer. Win the season. [LINK]"]
 
 Keep the Fire Burning,
