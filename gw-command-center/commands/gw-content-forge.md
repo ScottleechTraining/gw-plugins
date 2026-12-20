@@ -137,7 +137,7 @@ Read voice rules from `C:/Claude Projects/CLAUDE.md` before writing.
 
 - Short sentences. Active verbs. Plain language.
 - **No em-dashes. Not one.**
-- No banned words or phrases. Read `plugins/gw-command-center/references/banned-words.md` before writing: the word list ("lane" included), contrast titles, "card" for a slide, "match" for a drill, and "Contact Prep drills" not "mat drills". Before the gate, search each asset for a sentence that opens or closes on "not" and rewrite any that sets up a contrast. Search also for the two pairs with no "not" in them: a "Most coaches do X." line answered by your own move, and a "X won't save him. He needs Y." pair (any "won't" line answered by the fix). State your move or the fix as the one claim.
+- No banned words or phrases. Read `plugins/gw-command-center/references/banned-words.md` before writing: the word list ("lane" included), contrast titles, "card" for a slide, "match" for a drill, and "Contact Prep drills" not "mat drills". Before the gate, search each asset for a sentence that opens or closes on "not" and rewrite any that sets up a contrast. Search also for the four pairs with no "not" in them: a "Most coaches do X." line answered by your own move, a "X won't save him. He needs Y." pair (any "won't" line answered by the fix), a question answered "No." and then the fix ("Do you need X? No. Y."), and an "It sounds like X." line that the next line flips. State your move or the fix as the one claim.
 - Tough love. Coach in the trenches. Not a motivational poster.
 - Sign off all emails: Keep the Fire Burning, / Leech
 
